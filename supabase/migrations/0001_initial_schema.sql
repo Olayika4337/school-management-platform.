@@ -256,18 +256,20 @@ create table public.payment_transactions (
   confirmed_at timestamptz,
   created_at timestamptz not null default now(),
   foreign key (invoice_id,school_id) references public.invoices(id,school_id) on delete restrict,
-  unique (school_id,provider_reference)
+  unique (school_id,provider_reference),
+  unique (id,school_id)
 );
 
 create table public.payment_adjustments (
   id uuid primary key default gen_random_uuid(),
   school_id uuid not null,
-  payment_id uuid not null references public.payment_transactions(id) on delete restrict,
+  payment_id uuid not null,
   adjustment_type text not null check (adjustment_type in ('reversal','refund','correction')),
   amount numeric(12,2) not null check (amount > 0),
   reason text not null,
   approved_by uuid not null references public.profiles(user_id) on delete restrict,
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  foreign key (payment_id,school_id) references public.payment_transactions(id,school_id) on delete restrict
 );
 
 create table public.announcements (
@@ -301,20 +303,22 @@ create table public.transport_vehicles (
   registration_number text not null,
   capacity integer check (capacity > 0),
   status public.record_status not null default 'active',
-  unique (school_id,registration_number)
+  unique (school_id,registration_number),
+  unique (id,school_id)
 );
 
 create table public.transport_assignments (
   id uuid primary key default gen_random_uuid(),
   school_id uuid not null,
   student_id uuid not null,
-  vehicle_id uuid not null references public.transport_vehicles(id) on delete restrict,
+  vehicle_id uuid not null,
   route_name text not null,
   pickup_label text,
   dropoff_label text,
   active_from date,
   active_to date,
   foreign key (student_id,school_id) references public.students(id,school_id) on delete restrict,
+  foreign key (vehicle_id,school_id) references public.transport_vehicles(id,school_id) on delete restrict,
   unique (school_id,student_id,vehicle_id)
 );
 
@@ -323,13 +327,14 @@ create table public.transport_assignments (
 create table public.vehicle_location_events (
   id uuid primary key default gen_random_uuid(),
   school_id uuid not null,
-  vehicle_id uuid not null references public.transport_vehicles(id) on delete restrict,
+  vehicle_id uuid not null,
   latitude numeric(9,6) not null check (latitude between -90 and 90),
   longitude numeric(9,6) not null check (longitude between -180 and 180),
   accuracy_m numeric(8,2),
   recorded_at timestamptz not null,
   source text not null check (source in ('driver_app','gps_device')),
-  created_at timestamptz not null default now()
+  created_at timestamptz not null default now(),
+  foreign key (vehicle_id,school_id) references public.transport_vehicles(id,school_id) on delete restrict
 );
 create index vehicle_location_latest_idx on public.vehicle_location_events(school_id,vehicle_id,recorded_at desc);
 
