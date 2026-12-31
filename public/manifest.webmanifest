@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "SchoolSpace — School Management",
+  "short_name": "SchoolSpace",
+  "description": "A connected school experience for families, pupils and educators.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f7f2",
+  "theme_color": "#287e72",
+  "icons": [{ "src": "/schoolspace-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
