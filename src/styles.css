@@ -31,3 +31,41 @@
 .status-pending{font-size:16px!important;color:#a36a16!important}
 @media(max-width:900px){.finance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.finance-grid{grid-template-columns:1fr 1fr;gap:9px}.finance-card{padding:13px}.finance-card b{font-size:18px}}
+
+
+/* Student profile and examination timetable workspaces */
+.student-profile-workspace,.exam-workspace{display:grid;gap:18px;margin:20px 0 28px}
+.profile-banner,.profile-section,.exam-heading,.exam-note{background:#fff;border:1px solid #e9ece8;border-radius:18px;padding:20px}
+.profile-banner{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.profile-photo{width:76px;height:76px;border-radius:22px;background:#e8f4ef;color:#237c67;display:grid;place-items:center;font-weight:800;font-size:22px;overflow:hidden}
+.profile-banner h3,.profile-section h3,.exam-heading h3{margin:7px 0 4px;font-size:18px}
+.profile-banner p,.exam-heading p{margin:0;color:#77817d;font-size:13px}
+.upload-photo-btn{margin-left:auto;background:#eef6f1;color:#226e5d;padding:11px 15px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}
+.upload-photo-btn input{display:none}
+.profile-section-head,.exam-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.profile-section-head span{font-size:12px;color:#7c8580}
+.profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:17px}
+.profile-fields label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#52605a}
+.profile-fields input,.profile-fields textarea{width:100%;border:1px solid #e3e8e4;border-radius:10px;padding:11px 12px;background:#fbfcfa;color:#34423b;font:inherit;font-size:13px;outline:none}
+.profile-fields input:focus,.profile-fields textarea:focus{border-color:#55a48b}
+.field-wide{grid-column:1/-1}
+.sensitive-section{border-color:#f0dfc8;background:#fffdfa}
+.restricted-label{display:flex;align-items:center;gap:5px;color:#98652d!important}
+.privacy-note,.profile-actions span{font-size:12px;color:#7c8580;line-height:1.55}
+.profile-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.profile-actions .primary-btn{border:0;cursor:pointer}
+.exam-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.exam-summary article{background:#f2f7f3;border-radius:14px;padding:15px;display:grid;gap:6px}
+.exam-summary span{font-size:12px;color:#728078}
+.exam-summary b{font-size:15px;color:#2b4037}
+.exam-table-wrap{overflow-x:auto;background:#fff;border:1px solid #e9ece8;border-radius:16px}
+.exam-table{width:100%;border-collapse:collapse;min-width:680px;text-align:left}
+.exam-table th,.exam-table td{padding:14px 15px;border-bottom:1px solid #edf0ed;font-size:12px;white-space:nowrap}
+.exam-table th{background:#f7f9f6;color:#6f7b73;font-weight:700}
+.exam-table td{color:#35423b}
+.exam-type{padding:5px 8px;border-radius:7px;font-size:10px;font-weight:800}
+.exam-type.exam{background:#eaf4ef;color:#26745f}
+.exam-type.test{background:#fff3df;color:#9b6b25}
+.exam-note{display:flex;gap:12px;align-items:flex-start;color:#28735f;background:#f2f8f4}
+.exam-note p{margin:5px 0 0;color:#728078;font-size:12px;line-height:1.5}
+@media(max-width:650px){.profile-fields,.exam-summary{grid-template-columns:1fr}.upload-photo-btn{margin-left:0}.profile-banner{align-items:flex-start}.profile-actions{align-items:stretch}.profile-actions .primary-btn{width:100%;justify-content:center}}
