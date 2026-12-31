@@ -55,3 +55,13 @@ The initial SQL policies are deliberately narrower than the full target product.
 - [ ] Verify parents cannot read location data for another child's bus.
 - [ ] Confirm all sensitive mutations append immutable audit events.
 - [ ] Confirm no real pupil data, credentials or service-role keys enter this public repository.
+
+
+## Student profile access grants
+
+The next migration adds `student_profile_access_grants` for management-approved, class-scoped teacher access. Guardian contacts and health records are separate permissions; grants have a start time, optional expiry and revocation timestamp. A teacher must still be an active teacher and currently assigned to the student's class.
+
+Student account access uses the nullable `students.student_user_id` link. This link must be provisioned and verified by the school through a trusted server-side process; never match accounts to pupils by name alone.
+
+The current management permission screen is a front-end demonstration only. It does not write grants to Supabase. Before enabling it, implement an authenticated server-side approval/revocation workflow that validates the approver's school role, writes the grant, appends an `audit_events` record, and prevents teachers from granting access to themselves. Sensitive record reads also need an audited server-side access path if a complete read audit is required; ordinary row-level security alone does not create a per-read audit record.
+
