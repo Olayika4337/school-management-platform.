@@ -69,3 +69,45 @@
 .exam-note{display:flex;gap:12px;align-items:flex-start;color:#28735f;background:#f2f8f4}
 .exam-note p{margin:5px 0 0;color:#728078;font-size:12px;line-height:1.5}
 @media(max-width:650px){.profile-fields,.exam-summary{grid-template-columns:1fr}.upload-photo-btn{margin-left:0}.profile-banner{align-items:flex-start}.profile-actions{align-items:stretch}.profile-actions .primary-btn{width:100%;justify-content:center}}
+
+
+/* Teacher class workspace */
+.teacher-workspace{display:grid;gap:17px;margin:20px 0 28px}
+.teacher-classbar,.teacher-list-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #e9ece8;border-radius:16px;padding:19px}
+.teacher-classbar h3{font:800 20px Manrope;margin:7px 0 4px}
+.teacher-classbar p,.teacher-list-head p{font-size:12px;color:#7d8981;margin:0}
+.teacher-classbar label,.teacher-compose label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#52605a}
+.teacher-classbar select,.teacher-compose input,.teacher-compose select,.teacher-compose textarea,.teacher-attendance-list select{border:1px solid #e3e8e4;border-radius:10px;padding:10px 12px;background:#fbfcfa;color:#34423b;font:13px 'DM Sans';min-width:160px}
+.teacher-class-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.teacher-class-cards article{background:#fff;border:1px solid #e9ece8;border-radius:15px;padding:19px}
+.teacher-class-cards article>span,.teacher-created article>span{font-size:9px;letter-spacing:1px;font-weight:800;color:#287e72}
+.teacher-class-cards h4,.teacher-compose h4,.teacher-created h4,.teacher-list-head h4{font:700 15px Manrope;margin:8px 0 5px}
+.teacher-class-cards p{font-size:12px;color:#7d8981;margin:0 0 12px}
+.teacher-class-cards small{font-size:10px;color:#a0a79f}
+.teacher-list-head{border-radius:15px 15px 0 0;border-bottom:0}
+.teacher-table-wrap{overflow:auto;background:#fff;border:1px solid #e9ece8;border-radius:0 0 15px 15px}
+.teacher-table{width:100%;min-width:620px;border-collapse:collapse;text-align:left}
+.teacher-table th,.teacher-table td{padding:13px 16px;border-bottom:1px solid #eef0ec;font-size:12px;white-space:nowrap}
+.teacher-table th{background:#f7f9f6;color:#78837c;font-size:10px}
+.teacher-table td{color:#35423b}
+.teacher-table td:first-child{display:flex;align-items:center;gap:9px}
+.teacher-student-avatar{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:#eaf3ef;color:#287e72;font-size:9px;font-weight:800}
+.teacher-active{background:#eaf5ee;color:#287e55;padding:5px 8px;border-radius:8px;font-size:10px;font-weight:700}
+.teacher-attendance-list{background:#fff;border:1px solid #e9ece8;border-radius:14px;padding:7px 17px}
+.teacher-attendance-list>div{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid #f0f1ed;font-size:12px}
+.teacher-attendance-list>div:last-child{border:0}
+.teacher-compose{background:#fff;border:1px solid #e9ece8;border-radius:16px;padding:20px;display:grid;gap:14px}
+.teacher-compose h4{margin:0}
+.teacher-compose>p{font-size:12px;color:#7d8981;margin:-8px 0 2px}
+.teacher-compose label{width:100%}
+.teacher-compose input,.teacher-compose select,.teacher-compose textarea{width:100%;font-weight:400}
+.teacher-form-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.teacher-primary{justify-self:start;display:flex;align-items:center;gap:9px;background:#287e72;color:#fff;border:0;border-radius:10px;padding:11px 15px;font:700 12px 'DM Sans';cursor:pointer}
+.teacher-helper{font-size:11px;color:#87928a;line-height:1.5;margin:0}
+.teacher-feedback{background:#fff6e5;color:#825f22;border:1px solid #f3e4c4;padding:12px 14px;border-radius:11px;font-size:12px;line-height:1.5}
+.teacher-created{display:grid;gap:9px}
+.teacher-created h4{margin:0}
+.teacher-created article{display:grid;gap:4px;background:#fff;border:1px solid #e9ece8;border-radius:12px;padding:13px}
+.teacher-created article b{font-size:13px}
+.teacher-created article small{font-size:10px;color:#849087}
+@media(max-width:700px){.teacher-class-cards,.teacher-form-row{grid-template-columns:1fr}.teacher-classbar{align-items:stretch}.teacher-classbar label{width:100%}.teacher-classbar select{width:100%}.teacher-primary{width:100%;justify-content:center}}
