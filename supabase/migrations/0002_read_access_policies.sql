@@ -50,6 +50,23 @@ as $$
   );
 $$;
 
+
+create or replace function app.is_assigned_teacher(_school_id uuid, _class_id uuid)
+returns boolean
+language sql stable security definer
+set search_path = public, pg_temp
+set row_security = off
+as $
+  select exists (
+    select 1 from public.class_subject_assignments a
+    where a.school_id = _school_id
+      and a.class_id = _class_id
+      and a.teacher_user_id = auth.uid()
+  );
+$;
+revoke all on function app.is_assigned_teacher(uuid, uuid) from public;
+grant execute on function app.is_assigned_teacher(uuid, uuid) to authenticated;
+
 create or replace function app.is_school_staff(_school_id uuid)
 returns boolean
 language sql stable security definer
@@ -57,7 +74,7 @@ set search_path = public, pg_temp
 set row_security = off
 as $$
   select app.has_school_role(_school_id, array[
-    'owner','principal','vice_principal','teacher','bursar','accountant',
+    'owner','principal','vice_principal','bursar','accountant',
     'librarian','transport_manager','support_staff'
   ]::public.school_role[]);
 $$;
@@ -95,7 +112,7 @@ for select to authenticated using (
 
 create policy student_staff_or_verified_guardian_read on public.students
 for select to authenticated using (
-  app.is_school_staff(school_id) or app.is_verified_guardian(school_id,id)
+  app.is_school_staff(school_id) or (class_id is not null and app.is_assigned_teacher(school_id,class_id)) or app.is_verified_guardian(school_id,id)
 );
 
 create policy guardian_links_self_or_school_admin_read on public.guardian_links
@@ -105,7 +122,7 @@ for select to authenticated using (
 );
 
 create policy staff_profiles_school_staff_read on public.staff_profiles
-for select to authenticated using (app.is_school_staff(school_id));
+for select to authenticated using (app.is_school_staff(school_id) or user_id = auth.uid());
 
 create policy classes_school_member_read on public.classes
 for select to authenticated using (
@@ -134,12 +151,12 @@ for select to authenticated using (
 
 create policy attendance_guardian_or_staff_read on public.attendance_records
 for select to authenticated using (
-  app.is_school_staff(school_id) or app.guardian_permission(school_id,student_id,'academics')
+  app.is_school_staff(school_id) or app.is_assigned_teacher(school_id,class_id) or app.guardian_permission(school_id,student_id,'academics')
 );
 
 create policy assessment_guardian_or_staff_read on public.assessments
 for select to authenticated using (
-  app.is_school_staff(school_id) or exists (
+  app.is_school_staff(school_id) or app.is_assigned_teacher(school_id,class_id) or exists (
     select 1 from public.assessment_scores s
     where s.assessment_id = assessments.id
       and app.guardian_permission(school_id,s.student_id,'academics')
@@ -148,7 +165,7 @@ for select to authenticated using (
 
 create policy scores_guardian_or_staff_read on public.assessment_scores
 for select to authenticated using (
-  app.is_school_staff(school_id) or app.guardian_permission(school_id,student_id,'academics')
+  app.is_school_staff(school_id) or exists (select 1 from public.assessments a where a.id = assessment_scores.assessment_id and app.is_assigned_teacher(a.school_id,a.class_id)) or app.guardian_permission(school_id,student_id,'academics')
 );
 
 create policy fee_categories_school_member_read on public.fee_categories
