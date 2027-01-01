@@ -30,7 +30,7 @@ create table if not exists public.teaching_assignment_requests (
   foreign key (class_id,school_id) references public.classes(id,school_id) on delete restrict,
   foreign key (subject_id,school_id) references public.subjects(id,school_id) on delete restrict,
   foreign key (session_id,school_id) references public.academic_sessions(id,school_id) on delete restrict,
-  check ((status = 'approved') = (decided_at is not null and decided_by is not null))
+  check ((status in ('approved','declined')) = (decided_at is not null and decided_by is not null))
 );
 create index if not exists teaching_assignment_requests_review_idx
   on public.teaching_assignment_requests(school_id,status,created_at desc);
