@@ -317,7 +317,7 @@ function App() {
   const [assignmentClass,setAssignmentClass]=useState("Primary 4 · Blue");
   const [assignmentSubject,setAssignmentSubject]=useState("Mathematics");
   const [assignmentSession,setAssignmentSession]=useState("2026 / 2027");
-  const [staffAssignments,setStaffAssignments]=useState<{teacher:string;className:string;subject:string;session:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-assignments-preview-v2")||"null");if(Array.isArray(v))return v;}catch{}return SAMPLE_STAFF.map((person,i)=>({teacher:person.name,className:SAMPLE_CLASSES[i%SAMPLE_CLASSES.length],subject:["Mathematics","English Studies","Basic Science","Social Studies","Creative Arts"][i%5],session:"2026 / 2027",status:"Active"}));});
+  const [staffAssignments,setStaffAssignments]=useState<{teacher:string;className:string;subject:string;session:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-assignments-preview-v2")||"null");if(Array.isArray(v))return v;}catch{}return SAMPLE_STAFF.filter(person=>/Teacher|Assistant/.test(person.title)).map((person,i)=>({teacher:person.name,className:SAMPLE_CLASSES[i%SAMPLE_CLASSES.length],subject:["Mathematics","English Studies","Basic Science","Social Studies","Creative Arts"][i%5],session:"2026 / 2027",status:"Active"}));});
   const [staffFeedback,setStaffFeedback]=useState("");
   const [leaveStaff,setLeaveStaff]=useState("Mrs. Bello");
   const [leaveType,setLeaveType]=useState("Annual leave");
