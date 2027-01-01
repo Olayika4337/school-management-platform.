@@ -281,15 +281,29 @@ function App() {
   const [directoryClass,setDirectoryClass]=useState("All classes");
   const [directoryStatus,setDirectoryStatus]=useState("All statuses");
   const [directoryRecords,setDirectoryRecords]=useState<{name:string;grade:string;number:string;session:string;status:string}[]>(()=>{
-    try{const saved=JSON.parse(localStorage.getItem("schoolspace-student-directory-preview")||"null");if(Array.isArray(saved))return saved;}catch{/* Load demonstration records below. */}
+    try{const saved=JSON.parse(localStorage.getItem("schoolspace-student-directory-sample-v2")||"null");if(Array.isArray(saved))return saved;}catch{/* Load the fictional sample register below. */}
     return [
       {name:"Amara Okafor",grade:"Primary 4 · Blue",number:"GFA/2026/0048",session:"2026 / 2027",status:"Active"},
       {name:"Tomi Adeyemi",grade:"Primary 4 · Blue",number:"GFA/2026/0051",session:"2026 / 2027",status:"Active"},
       {name:"Zara Bello",grade:"Primary 5 · Gold",number:"GFA/2026/0055",session:"2026 / 2027",status:"Active"},
-      {name:"Daniel Musa",grade:"Nursery 2 · Pink",number:"GFA/2026/0060",session:"2026 / 2027",status:"Active"}
+      {name:"Daniel Musa",grade:"Nursery 2 · Pink",number:"GFA/2026/0060",session:"2026 / 2027",status:"Active"},
+      {name:"Mariam Yusuf",grade:"Primary 2 · Pink",number:"GFA/2026/0064",session:"2026 / 2027",status:"Active"},
+      {name:"David Eze",grade:"Primary 3 · Blue",number:"GFA/2026/0068",session:"2026 / 2027",status:"Active"},
+      {name:"Kemi Adebayo",grade:"Nursery 3 · Blue",number:"GFA/2026/0072",session:"2026 / 2027",status:"Active"},
+      {name:"Ibrahim Sani",grade:"Primary 1 · Blue",number:"GFA/2026/0076",session:"2026 / 2027",status:"Active"},
+      {name:"Hauwa Abdullahi",grade:"Primary 1 · Pink",number:"GFA/2026/0079",session:"2026 / 2027",status:"Active"},
+      {name:"Chinedu Nwosu",grade:"Primary 5 · Gold",number:"GFA/2026/0083",session:"2026 / 2027",status:"Active"},
+      {name:"Fatima Garba",grade:"Nursery 1 · Pink",number:"GFA/2026/0087",session:"2026 / 2027",status:"Active"},
+      {name:"Samuel Okoye",grade:"Primary 2 · Blue",number:"GFA/2026/0091",session:"2026 / 2027",status:"Active"},
+      {name:"Aisha Lawal",grade:"Creche",number:"GFA/2026/0094",session:"2026 / 2027",status:"Active"},
+      {name:"Emeka Obi",grade:"Primary 3 · Pink",number:"GFA/2026/0098",session:"2026 / 2027",status:"Active"},
+      {name:"Zainab Shehu",grade:"Nursery 2 · Blue",number:"GFA/2026/0102",session:"2026 / 2027",status:"Active"},
+      {name:"Tunde Balogun",grade:"Primary 4 · Pink",number:"GFA/2026/0106",session:"2026 / 2027",status:"Active"},
+      {name:"Ruth Danjuma",grade:"Primary 5 · Blue",number:"GFA/2026/0110",session:"2026 / 2027",status:"Active"},
+      {name:"Yusuf Bello",grade:"Nursery 3 · Pink",number:"GFA/2026/0114",session:"2026 / 2027",status:"Active"}
     ];
   });
-  useEffect(()=>{try{localStorage.setItem("schoolspace-student-directory-preview",JSON.stringify(directoryRecords));}catch{/* Browser preview storage unavailable. */}},[directoryRecords]);
+  useEffect(()=>{try{localStorage.setItem("schoolspace-student-directory-sample-v2",JSON.stringify(directoryRecords));}catch{/* Browser preview storage unavailable. */}},[directoryRecords]);
 
   const [guardianInvites,setGuardianInvites]=useState<{student:string;guardian:string;contact:string;relationship:string;status:string}[]>([{student:"Amara Okafor",guardian:"Chika Okafor",contact:"chika@example.test",relationship:"Parent",status:"Awaiting school verification"}]);
   const guardianStudentOptions=[...new Set(["Amara Okafor","Daniel Okafor","Tomi Adeyemi","Zara Bello","Mariam Yusuf","David Eze","Kemi Adebayo",...enrolledStudents.map(x=>x.name),...admissionList.map(x=>x.name)])].sort();
@@ -308,10 +322,17 @@ function App() {
   const [staffTitle,setStaffTitle]=useState("Teacher");
   const [staffContact,setStaffContact]=useState("");
   const [staffStatus,setStaffStatus]=useState("Active");
-  const [staffRecords,setStaffRecords]=useState<{name:string;number:string;title:string;contact:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-records-preview")||"null");if(Array.isArray(v))return v;}catch{}return [
-    {name:"Mrs. Bello",number:"STF-001",title:"Teacher",contact:"bello@example.test",status:"Active"},
-    {name:"Mr. James",number:"STF-002",title:"Accountant / Bursar",contact:"james@example.test",status:"Active"},
-    {name:"Ms. Yusuf",number:"STF-003",title:"Librarian",contact:"yusuf@example.test",status:"Active"}
+  const [staffRecords,setStaffRecords]=useState<{name:string;number:string;title:string;contact:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-records-sample-v2")||"null");if(Array.isArray(v))return v;}catch{}return [
+    {name:"Mrs. Amina Bello",number:"GFA-STF-001",title:"Head Teacher",contact:"amina.bello@example.test",status:"Active"},
+    {name:"Mr. Ibrahim Musa",number:"GFA-STF-002",title:"Mathematics Teacher",contact:"ibrahim.musa@example.test",status:"Active"},
+    {name:"Mrs. Grace Okafor",number:"GFA-STF-003",title:"English Teacher",contact:"grace.okafor@example.test",status:"Active"},
+    {name:"Ms. Fatima Yusuf",number:"GFA-STF-004",title:"Basic Science Teacher",contact:"fatima.yusuf@example.test",status:"Active"},
+    {name:"Mr. Chinedu James",number:"GFA-STF-005",title:"Accountant / Bursar",contact:"chinedu.james@example.test",status:"Active"},
+    {name:"Mrs. Hauwa Sani",number:"GFA-STF-006",title:"Early Years Teacher",contact:"hauwa.sani@example.test",status:"Active"},
+    {name:"Mr. David Eze",number:"GFA-STF-007",title:"ICT Coordinator",contact:"david.eze@example.test",status:"Active"},
+    {name:"Ms. Kemi Adeyemi",number:"GFA-STF-008",title:"Librarian",contact:"kemi.adeyemi@example.test",status:"Active"},
+    {name:"Mr. Tunde Lawal",number:"GFA-STF-009",title:"Administrative Officer",contact:"tunde.lawal@example.test",status:"Active"},
+    {name:"Mrs. Zainab Abdullahi",number:"GFA-STF-010",title:"School Nurse",contact:"zainab.abdullahi@example.test",status:"Active"}
   ];});
   const [assignmentTeacher,setAssignmentTeacher]=useState("Mrs. Bello");
   const [assignmentClass,setAssignmentClass]=useState("Primary 4 · Blue");
@@ -330,7 +351,7 @@ function App() {
   const [leaveRequests,setLeaveRequests]=useState<{staff:string;type:string;start:string;end:string;reason:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-leave-preview")||"null");if(Array.isArray(v))return v;}catch{}return [
     {staff:"Ms. Yusuf",type:"Personal leave",start:"2027-01-04",end:"2027-01-05",reason:"Sample request",status:"Pending review"}
   ];});
-  useEffect(()=>{try{localStorage.setItem("schoolspace-staff-records-preview",JSON.stringify(staffRecords));localStorage.setItem("schoolspace-staff-assignments-preview",JSON.stringify(staffAssignments));localStorage.setItem("schoolspace-staff-leave-preview",JSON.stringify(leaveRequests));}catch{/* Browser preview storage unavailable. */}},[staffRecords,staffAssignments,leaveRequests]);
+  useEffect(()=>{try{localStorage.setItem("schoolspace-staff-records-sample-v2",JSON.stringify(staffRecords));localStorage.setItem("schoolspace-staff-assignments-preview",JSON.stringify(staffAssignments));localStorage.setItem("schoolspace-staff-leave-preview",JSON.stringify(leaveRequests));}catch{/* Browser preview storage unavailable. */}},[staffRecords,staffAssignments,leaveRequests]);
   const [sessionName,setSessionName]=useState("2027 / 2028");
   const [sessionStart,setSessionStart]=useState("2027-09-06");
   const [sessionEnd,setSessionEnd]=useState("2028-07-21");
