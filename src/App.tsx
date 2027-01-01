@@ -59,14 +59,14 @@ function App() {
   const [payReference,setPayReference]=useState("");
   const [financePayments,setFinancePayments]=useState<{receipt:string;invoice:string;student:string;amount:number;channel:string;reference:string;date:string;reversed:boolean}[]>([{receipt:"RCT-2027-0001",invoice:"INV-2027-001",student:"Amara Okafor",amount:75000,channel:"Bank transfer",reference:"DEMO-TRANSFER-001",date:"2027-01-05",reversed:false}]);
 
-  const [fleetVehicles,setFleetVehicles]=useState([{id:"BUS-001",plate:"Kano ABC 214 XY",model:"Toyota Coaster",capacity:30,driver:"Musa Ibrahim",route:"Gwarzo Road",status:"Active"},{id:"BUS-002",plate:"Kano KMC 508 AB",model:"Toyota Hiace",capacity:18,driver:"Aisha Bello",route:"Zaria Road",status:"Standby"}]);
+  const [fleetVehicles,setFleetVehicles]=useState<{id:string;plate:string;model:string;capacity:number;driver:string;route:string;status:string}[]>(()=>{try{const saved=localStorage.getItem("schoolspace-fleet-preview");if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed;}}catch{/* Use sample records if browser storage is unavailable. */}return [{id:"BUS-001",plate:"Kano ABC 214 XY",model:"Toyota Coaster",capacity:30,driver:"Musa Ibrahim",route:"Gwarzo Road",status:"Active"},{id:"BUS-002",plate:"Kano KMC 508 AB",model:"Toyota Hiace",capacity:18,driver:"Aisha Bello",route:"Zaria Road",status:"Standby"}]});
   const [fleetPlate,setFleetPlate]=useState("");
   const [fleetModel,setFleetModel]=useState("Toyota Coaster");
   const [fleetCapacity,setFleetCapacity]=useState("30");
   const [fleetDriver,setFleetDriver]=useState("");
   const [fleetRoute,setFleetRoute]=useState("");
   const [fleetFeedback,setFleetFeedback]=useState("");
-  const [transportRoutes,setTransportRoutes]=useState([{name:"Gwarzo Road",pickup:"Gwarzo Road junction",destination:"Greenfield Academy",window:"6:30–7:30 AM"},{name:"Zaria Road",pickup:"Zaria Road roundabout",destination:"Greenfield Academy",window:"6:30–7:30 AM"}]);
+  const [transportRoutes,setTransportRoutes]=useState<{name:string;pickup:string;destination:string;window:string}[]>(()=>{try{const saved=localStorage.getItem("schoolspace-routes-preview");if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))return parsed;}}catch{/* Use sample records if browser storage is unavailable. */}return [{name:"Gwarzo Road",pickup:"Gwarzo Road junction",destination:"Greenfield Academy",window:"6:30–7:30 AM"},{name:"Zaria Road",pickup:"Zaria Road roundabout",destination:"Greenfield Academy",window:"6:30–7:30 AM"}]});
   const [routeName,setRouteName]=useState("");
   const [routePickup,setRoutePickup]=useState("");
   const [routeWindow,setRouteWindow]=useState("6:30–7:30 AM");
