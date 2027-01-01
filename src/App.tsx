@@ -68,13 +68,13 @@ const tasks = [
 ];
 const SAMPLE_FIRST_NAMES=["Amara","Tomi","Zara","Daniel","Mariam","David","Kemi","Ibrahim","Hauwa","Chinedu","Fatima","Samuel","Aisha","Emeka","Zainab","Tunde","Ruth","Yusuf","Ada","Oluwaseun","Bashir","Chioma","Sadiq","Ngozi","Ayo","Hadiza","Obinna","Bola","Maryam","Peter","Esther","Kabir","Nneka","Farouk","Blessing","Usman","Ifeoma","Taiwo","Halima","Joseph"];
 const SAMPLE_SURNAMES=["Okafor","Adeyemi","Bello","Musa","Yusuf","Eze","Adebayo","Sani","Nwosu","Garba","Okoye","Lawal","Danjuma","Abdullahi","Balogun","Ibrahim","Ojo","Mohammed","Obi","James","Umar","Onyeka","Ogunleye","Shehu","Nwachukwu"];
-const SAMPLE_LEVELS=["Creche","Nursery 1","Nursery 2","Nursery 3","Primary 1","Primary 2","Primary 3","Primary 4","Primary 5"];
+const SAMPLE_LEVELS=["Nursery 1","Nursery 2","Nursery 3","Primary 1","Primary 2","Primary 3","Primary 4","Primary 5"];
 const SAMPLE_ARMS=["Blue","Pink","Gold"];
 const SAMPLE_CLASSES=SAMPLE_LEVELS.flatMap(level=>SAMPLE_ARMS.map(arm=>level+" · "+arm));
 const SAMPLE_STUDENTS=Array.from({length:100},(_,i)=>({name:SAMPLE_FIRST_NAMES[i%SAMPLE_FIRST_NAMES.length]+" "+SAMPLE_SURNAMES[Math.floor(i/SAMPLE_FIRST_NAMES.length)%SAMPLE_SURNAMES.length],grade:SAMPLE_CLASSES[i%SAMPLE_CLASSES.length],number:"GFA/2026/"+String(i+48).padStart(4,"0"),session:"2026 / 2027",status:"Active"}));
 const SAMPLE_STAFF_NAMES=["Amina Bello","Ibrahim Musa","Grace Okafor","Fatima Yusuf","Chinedu James","Hauwa Sani","David Eze","Kemi Adeyemi","Tunde Lawal","Zainab Abdullahi","Peter Nwosu","Maryam Garba","Samuel Okoye","Ngozi Eze","Bashir Mohammed","Chioma Obi","Ayo Balogun","Hadiza Shehu","Joseph Ojo","Esther Danjuma","Usman Abdullahi","Nneka Nwachukwu","Taiwo Adebayo","Farouk Ibrahim","Blessing Okafor","Kabir Bello","Adaeze Musa","Oluwaseun James","Sadiq Umar","Ifeoma Nwosu"];
 const SAMPLE_STAFF_ROLES=["Head Teacher","Mathematics Teacher","English Teacher","Basic Science Teacher","Accountant / Bursar","Early Years Teacher","ICT Coordinator","Librarian","Administrative Officer","School Nurse","Social Studies Teacher","Creative Arts Teacher","Physical Education Teacher","French Teacher","Islamic Studies Teacher","Class Teacher","Class Teacher","Class Teacher","Class Teacher","Class Teacher","Teaching Assistant","Teaching Assistant","Guidance Counsellor","Examination Officer","Front Desk Officer","Store Officer","Security Supervisor","Driver","Driver","Cleaner"];
-const SAMPLE_STAFF=SAMPLE_STAFF_NAMES.map((name,i)=>({name:"Mr. "+name,number:"GFA-STF-"+String(i+1).padStart(3,"0"),title:SAMPLE_STAFF_ROLES[i],contact:"staff"+String(i+1).padStart(2,"0")+"@greenfield.example.test",status:"Active"})).map((x,i)=>({...x,name:i===0?"Mrs. Amina Bello":i===2?"Mrs. Grace Okafor":i===5?"Mrs. Hauwa Sani":x.name}));
+const SAMPLE_STAFF=SAMPLE_STAFF_NAMES.map((name,i)=>({name,number:"GFA-STF-"+String(i+1).padStart(3,"0"),title:SAMPLE_STAFF_ROLES[i],contact:"staff"+String(i+1).padStart(2,"0")+"@greenfield.example.test",status:"Active"}));
 function App() {
   const [role, setRole] = useState<Role>("Parent");
   const [active, setActive] = useState("Overview");
@@ -290,7 +290,7 @@ function App() {
   const [directoryClass,setDirectoryClass]=useState("All classes");
   const [directoryStatus,setDirectoryStatus]=useState("All statuses");
   const [directoryRecords,setDirectoryRecords]=useState<{name:string;grade:string;number:string;session:string;status:string}[]>(()=>{
-    try{const saved=JSON.parse(localStorage.getItem("schoolspace-student-directory-sample-v2")||"null");if(Array.isArray(saved))return saved;}catch{/* Load the fictional sample register below. */}
+    try{const saved=JSON.parse(localStorage.getItem("schoolspace-student-directory-sample-v3")||"null");if(Array.isArray(saved))return saved;}catch{/* Load the fictional sample register below. */}
     return SAMPLE_STUDENTS;
   });
   useEffect(()=>{try{localStorage.setItem("schoolspace-student-directory-sample-v2",JSON.stringify(directoryRecords));}catch{/* Browser preview storage unavailable. */}},[directoryRecords]);
@@ -312,15 +312,12 @@ function App() {
   const [staffTitle,setStaffTitle]=useState("Teacher");
   const [staffContact,setStaffContact]=useState("");
   const [staffStatus,setStaffStatus]=useState("Active");
-  const [staffRecords,setStaffRecords]=useState<{name:string;number:string;title:string;contact:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-records-sample-v2")||"null");if(Array.isArray(v))return v;}catch{}return SAMPLE_STAFF;});
+  const [staffRecords,setStaffRecords]=useState<{name:string;number:string;title:string;contact:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-records-sample-v3")||"null");if(Array.isArray(v))return v;}catch{}return SAMPLE_STAFF;});
   const [assignmentTeacher,setAssignmentTeacher]=useState("Mrs. Bello");
   const [assignmentClass,setAssignmentClass]=useState("Primary 4 · Blue");
   const [assignmentSubject,setAssignmentSubject]=useState("Mathematics");
   const [assignmentSession,setAssignmentSession]=useState("2026 / 2027");
-  const [staffAssignments,setStaffAssignments]=useState<{teacher:string;className:string;subject:string;session:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-assignments-preview")||"null");if(Array.isArray(v))return v;}catch{}return [
-    {teacher:"Mrs. Bello",className:"Primary 4 · Blue",subject:"Mathematics",session:"2026 / 2027",status:"Active"},
-    {teacher:"Mrs. Bello",className:"Primary 5 · Gold",subject:"Basic Science",session:"2026 / 2027",status:"Pending approval"}
-  ];});
+  const [staffAssignments,setStaffAssignments]=useState<{teacher:string;className:string;subject:string;session:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-assignments-preview-v2")||"null");if(Array.isArray(v))return v;}catch{}return SAMPLE_STAFF.map((person,i)=>({teacher:person.name,className:SAMPLE_CLASSES[i%SAMPLE_CLASSES.length],subject:["Mathematics","English Studies","Basic Science","Social Studies","Creative Arts"][i%5],session:"2026 / 2027",status:"Active"}));});
   const [staffFeedback,setStaffFeedback]=useState("");
   const [leaveStaff,setLeaveStaff]=useState("Mrs. Bello");
   const [leaveType,setLeaveType]=useState("Annual leave");
