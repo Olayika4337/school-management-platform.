@@ -59,6 +59,8 @@ The initial SQL policies are deliberately narrower than the full target product.
 
 ## Student profile access grants
 
+The canonical migration is `0005_student_profile_access_grants.sql`. The earlier duplicate-version alternative was removed so the migration history has one unique `0005` version. The canonical migration now applies the same active, class-scoped grant check to guardian-link contact reads and health-record reads.
+
 The next migration adds `student_profile_access_grants` for management-approved, class-scoped teacher access. Guardian contacts and health records are separate permissions; grants have a start time, optional expiry and revocation timestamp. A teacher must still be an active teacher and currently assigned to the student's class.
 
 Student account access uses the nullable `students.student_user_id` link. This link must be provisioned and verified by the school through a trusted server-side process; never match accounts to pupils by name alone.
