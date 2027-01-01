@@ -76,6 +76,15 @@ for select to authenticated using (
   or teacher_user_id = auth.uid()
 );
 
+-- Teachers may read guardian-link contact fields only while an explicit,
+-- time-bounded management grant is active for the student's assigned class.
+drop policy if exists teacher_granted_student_guardian_contacts_read on public.guardian_links;
+create policy teacher_granted_student_guardian_contacts_read
+on public.guardian_links
+for select to authenticated using (
+  app.teacher_has_student_profile_permission(school_id,student_id,'guardian_contacts')
+);
+
 -- Students may read only their own student row after a verified account link is set.
 drop policy if exists student_staff_or_verified_guardian_read on public.students;
 create policy student_staff_or_verified_guardian_read on public.students
