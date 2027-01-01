@@ -66,6 +66,15 @@ const tasks = [
   { subject: "Basic Science", task: "Plants around us", due: "Tomorrow · 10:00 AM", tag: "In progress", tone: "teal" },
   { subject: "English", task: "Reading journal", due: "Friday · 12:00 PM", tag: "New", tone: "purple" },
 ];
+const SAMPLE_FIRST_NAMES=["Amara","Tomi","Zara","Daniel","Mariam","David","Kemi","Ibrahim","Hauwa","Chinedu","Fatima","Samuel","Aisha","Emeka","Zainab","Tunde","Ruth","Yusuf","Ada","Oluwaseun","Bashir","Chioma","Sadiq","Ngozi","Ayo","Hadiza","Obinna","Bola","Maryam","Peter","Esther","Kabir","Nneka","Farouk","Blessing","Usman","Ifeoma","Taiwo","Halima","Joseph"];
+const SAMPLE_SURNAMES=["Okafor","Adeyemi","Bello","Musa","Yusuf","Eze","Adebayo","Sani","Nwosu","Garba","Okoye","Lawal","Danjuma","Abdullahi","Balogun","Ibrahim","Ojo","Mohammed","Obi","James","Umar","Onyeka","Ogunleye","Shehu","Nwachukwu"];
+const SAMPLE_LEVELS=["Creche","Nursery 1","Nursery 2","Nursery 3","Primary 1","Primary 2","Primary 3","Primary 4","Primary 5"];
+const SAMPLE_ARMS=["Blue","Pink","Gold"];
+const SAMPLE_CLASSES=SAMPLE_LEVELS.flatMap(level=>SAMPLE_ARMS.map(arm=>level+" · "+arm));
+const SAMPLE_STUDENTS=Array.from({length:100},(_,i)=>({name:SAMPLE_FIRST_NAMES[i%SAMPLE_FIRST_NAMES.length]+" "+SAMPLE_SURNAMES[Math.floor(i/SAMPLE_FIRST_NAMES.length)%SAMPLE_SURNAMES.length],grade:SAMPLE_CLASSES[i%SAMPLE_CLASSES.length],number:"GFA/2026/"+String(i+48).padStart(4,"0"),session:"2026 / 2027",status:"Active"}));
+const SAMPLE_STAFF_NAMES=["Amina Bello","Ibrahim Musa","Grace Okafor","Fatima Yusuf","Chinedu James","Hauwa Sani","David Eze","Kemi Adeyemi","Tunde Lawal","Zainab Abdullahi","Peter Nwosu","Maryam Garba","Samuel Okoye","Ngozi Eze","Bashir Mohammed","Chioma Obi","Ayo Balogun","Hadiza Shehu","Joseph Ojo","Esther Danjuma","Usman Abdullahi","Nneka Nwachukwu","Taiwo Adebayo","Farouk Ibrahim","Blessing Okafor","Kabir Bello","Adaeze Musa","Oluwaseun James","Sadiq Umar","Ifeoma Nwosu"];
+const SAMPLE_STAFF_ROLES=["Head Teacher","Mathematics Teacher","English Teacher","Basic Science Teacher","Accountant / Bursar","Early Years Teacher","ICT Coordinator","Librarian","Administrative Officer","School Nurse","Social Studies Teacher","Creative Arts Teacher","Physical Education Teacher","French Teacher","Islamic Studies Teacher","Class Teacher","Class Teacher","Class Teacher","Class Teacher","Class Teacher","Teaching Assistant","Teaching Assistant","Guidance Counsellor","Examination Officer","Front Desk Officer","Store Officer","Security Supervisor","Driver","Driver","Cleaner"];
+const SAMPLE_STAFF=SAMPLE_STAFF_NAMES.map((name,i)=>({name:"Mr. "+name,number:"GFA-STF-"+String(i+1).padStart(3,"0"),title:SAMPLE_STAFF_ROLES[i],contact:"staff"+String(i+1).padStart(2,"0")+"@greenfield.example.test",status:"Active"})).map((x,i)=>({...x,name:i===0?"Mrs. Amina Bello":i===2?"Mrs. Grace Okafor":i===5?"Mrs. Hauwa Sani":x.name}));
 function App() {
   const [role, setRole] = useState<Role>("Parent");
   const [active, setActive] = useState("Overview");
@@ -282,31 +291,12 @@ function App() {
   const [directoryStatus,setDirectoryStatus]=useState("All statuses");
   const [directoryRecords,setDirectoryRecords]=useState<{name:string;grade:string;number:string;session:string;status:string}[]>(()=>{
     try{const saved=JSON.parse(localStorage.getItem("schoolspace-student-directory-sample-v2")||"null");if(Array.isArray(saved))return saved;}catch{/* Load the fictional sample register below. */}
-    return [
-      {name:"Amara Okafor",grade:"Primary 4 · Blue",number:"GFA/2026/0048",session:"2026 / 2027",status:"Active"},
-      {name:"Tomi Adeyemi",grade:"Primary 4 · Blue",number:"GFA/2026/0051",session:"2026 / 2027",status:"Active"},
-      {name:"Zara Bello",grade:"Primary 5 · Gold",number:"GFA/2026/0055",session:"2026 / 2027",status:"Active"},
-      {name:"Daniel Musa",grade:"Nursery 2 · Pink",number:"GFA/2026/0060",session:"2026 / 2027",status:"Active"},
-      {name:"Mariam Yusuf",grade:"Primary 2 · Pink",number:"GFA/2026/0064",session:"2026 / 2027",status:"Active"},
-      {name:"David Eze",grade:"Primary 3 · Blue",number:"GFA/2026/0068",session:"2026 / 2027",status:"Active"},
-      {name:"Kemi Adebayo",grade:"Nursery 3 · Blue",number:"GFA/2026/0072",session:"2026 / 2027",status:"Active"},
-      {name:"Ibrahim Sani",grade:"Primary 1 · Blue",number:"GFA/2026/0076",session:"2026 / 2027",status:"Active"},
-      {name:"Hauwa Abdullahi",grade:"Primary 1 · Pink",number:"GFA/2026/0079",session:"2026 / 2027",status:"Active"},
-      {name:"Chinedu Nwosu",grade:"Primary 5 · Gold",number:"GFA/2026/0083",session:"2026 / 2027",status:"Active"},
-      {name:"Fatima Garba",grade:"Nursery 1 · Pink",number:"GFA/2026/0087",session:"2026 / 2027",status:"Active"},
-      {name:"Samuel Okoye",grade:"Primary 2 · Blue",number:"GFA/2026/0091",session:"2026 / 2027",status:"Active"},
-      {name:"Aisha Lawal",grade:"Creche",number:"GFA/2026/0094",session:"2026 / 2027",status:"Active"},
-      {name:"Emeka Obi",grade:"Primary 3 · Pink",number:"GFA/2026/0098",session:"2026 / 2027",status:"Active"},
-      {name:"Zainab Shehu",grade:"Nursery 2 · Blue",number:"GFA/2026/0102",session:"2026 / 2027",status:"Active"},
-      {name:"Tunde Balogun",grade:"Primary 4 · Pink",number:"GFA/2026/0106",session:"2026 / 2027",status:"Active"},
-      {name:"Ruth Danjuma",grade:"Primary 5 · Blue",number:"GFA/2026/0110",session:"2026 / 2027",status:"Active"},
-      {name:"Yusuf Bello",grade:"Nursery 3 · Pink",number:"GFA/2026/0114",session:"2026 / 2027",status:"Active"}
-    ];
+    return SAMPLE_STUDENTS;
   });
   useEffect(()=>{try{localStorage.setItem("schoolspace-student-directory-sample-v2",JSON.stringify(directoryRecords));}catch{/* Browser preview storage unavailable. */}},[directoryRecords]);
 
   const [guardianInvites,setGuardianInvites]=useState<{student:string;guardian:string;contact:string;relationship:string;status:string}[]>([{student:"Amara Okafor",guardian:"Chika Okafor",contact:"chika@example.test",relationship:"Parent",status:"Awaiting school verification"}]);
-  const guardianStudentOptions=[...new Set(["Amara Okafor","Daniel Okafor","Tomi Adeyemi","Zara Bello","Mariam Yusuf","David Eze","Kemi Adebayo",...enrolledStudents.map(x=>x.name),...admissionList.map(x=>x.name)])].sort();
+  const guardianStudentOptions=[...new Set([...directoryRecords.map(x=>x.name),...enrolledStudents.map(x=>x.name),...admissionList.map(x=>x.name)])].sort();
   const [guardianStudent,setGuardianStudent]=useState("Amara Okafor");
   const [guardianName,setGuardianName]=useState("");
   const [guardianContact,setGuardianContact]=useState("");
@@ -322,18 +312,7 @@ function App() {
   const [staffTitle,setStaffTitle]=useState("Teacher");
   const [staffContact,setStaffContact]=useState("");
   const [staffStatus,setStaffStatus]=useState("Active");
-  const [staffRecords,setStaffRecords]=useState<{name:string;number:string;title:string;contact:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-records-sample-v2")||"null");if(Array.isArray(v))return v;}catch{}return [
-    {name:"Mrs. Amina Bello",number:"GFA-STF-001",title:"Head Teacher",contact:"amina.bello@example.test",status:"Active"},
-    {name:"Mr. Ibrahim Musa",number:"GFA-STF-002",title:"Mathematics Teacher",contact:"ibrahim.musa@example.test",status:"Active"},
-    {name:"Mrs. Grace Okafor",number:"GFA-STF-003",title:"English Teacher",contact:"grace.okafor@example.test",status:"Active"},
-    {name:"Ms. Fatima Yusuf",number:"GFA-STF-004",title:"Basic Science Teacher",contact:"fatima.yusuf@example.test",status:"Active"},
-    {name:"Mr. Chinedu James",number:"GFA-STF-005",title:"Accountant / Bursar",contact:"chinedu.james@example.test",status:"Active"},
-    {name:"Mrs. Hauwa Sani",number:"GFA-STF-006",title:"Early Years Teacher",contact:"hauwa.sani@example.test",status:"Active"},
-    {name:"Mr. David Eze",number:"GFA-STF-007",title:"ICT Coordinator",contact:"david.eze@example.test",status:"Active"},
-    {name:"Ms. Kemi Adeyemi",number:"GFA-STF-008",title:"Librarian",contact:"kemi.adeyemi@example.test",status:"Active"},
-    {name:"Mr. Tunde Lawal",number:"GFA-STF-009",title:"Administrative Officer",contact:"tunde.lawal@example.test",status:"Active"},
-    {name:"Mrs. Zainab Abdullahi",number:"GFA-STF-010",title:"School Nurse",contact:"zainab.abdullahi@example.test",status:"Active"}
-  ];});
+  const [staffRecords,setStaffRecords]=useState<{name:string;number:string;title:string;contact:string;status:string}[]>(()=>{try{const v=JSON.parse(localStorage.getItem("schoolspace-staff-records-sample-v2")||"null");if(Array.isArray(v))return v;}catch{}return SAMPLE_STAFF;});
   const [assignmentTeacher,setAssignmentTeacher]=useState("Mrs. Bello");
   const [assignmentClass,setAssignmentClass]=useState("Primary 4 · Blue");
   const [assignmentSubject,setAssignmentSubject]=useState("Mathematics");
@@ -423,12 +402,45 @@ function App() {
   const [attendanceHistorySearch,setAttendanceHistorySearch]=useState("");
   useEffect(()=>{if(role==="Teacher"){setAttendanceClass(teacherClass);setAttendanceDraft({});setAttendanceFeedback("");}},[role,teacherClass]);
   const visibleAttendanceEntries=role==="Teacher"?attendanceEntries.filter(x=>x.className===teacherClass):attendanceEntries;
-  const attendanceRoster=attendanceClass.startsWith("Primary 4")?["Amara Okafor","Tomi Adeyemi","Zara Bello","Daniel Musa","Ife Nwosu"]:attendanceClass.startsWith("Primary 5")?["Mariam Yusuf","David Eze","Kemi Adebayo"]:["Amara Okafor","Mariam Yusuf","Tomi Adeyemi"];
+  const attendanceRoster=directoryRecords.filter(x=>x.grade===attendanceClass&&x.status==="Active").map(x=>x.name);
   const saveAttendance=()=>{const rows=attendanceRoster.map(student=>({id:attendanceClass+"-"+attendanceDate+"-"+student,className:attendanceClass,date:attendanceDate,student,status:attendanceDraft[student]||"Present",markedBy:role}));setAttendanceEntries(old=>[...old.filter(x=>!(x.className===attendanceClass&&x.date===attendanceDate)),...rows]);setAttendanceFeedback("Attendance saved in this browser preview. Parent alerts have not been sent.");};
   useEffect(()=>{try{localStorage.setItem("schoolspace-attendance-preview",JSON.stringify(attendanceEntries))}catch{/* Preview storage unavailable. */}},[attendanceEntries]);
+  useEffect(()=>{
+    const seedKey="schoolspace-complete-sample-seed-v1";
+    try{if(localStorage.getItem(seedKey)==="done")return;}catch{return;}
+    const today=new Date().toISOString().slice(0,10);
+    const teachers=SAMPLE_STAFF.filter(x=>/Teacher|Head Teacher|Coordinator|Officer|Counsellor|Assistant/.test(x.title));
+    const subjectList=["Mathematics","English Studies","Basic Science","Social Studies","Creative Arts"];
+    const attendanceDates=["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2027-01-01"];
+    setDirectoryRecords(SAMPLE_STUDENTS);
+    setStaffRecords(SAMPLE_STAFF);
+    setAdmissionList(Array.from({length:12},(_,i)=>({name:"Applicant "+(i+1)+" · Sample",grade:SAMPLE_LEVELS[i%SAMPLE_LEVELS.length],guardian:"Sample Guardian "+(i+1),phone:"+234 800 000 "+String(i+1).padStart(4,"0"),session:"2026 / 2027",status:["Under review","Documents pending","Accepted"][i%3],ref:"ADM-2027-"+String(i+1).padStart(4,"0"),notes:"Fictional onboarding record"})));
+    setStaffAssignments(teachers.map((t,i)=>({teacher:t.name,className:SAMPLE_CLASSES[i%SAMPLE_CLASSES.length],subject:subjectList[i%subjectList.length],session:"2026 / 2027",status:"Active"})));
+    setAttendanceEntries(attendanceDates.flatMap((date,di)=>SAMPLE_STUDENTS.map((p,i)=>({id:p.number+"-"+date,className:p.grade,date,student:p.name,status:(i+di)%19===0?"Late":(i+di)%31===0?"Absent":"Present",markedBy:SAMPLE_STAFF[(i%teachers.length)].name}))));
+    const invoices=SAMPLE_STUDENTS.map((p,i)=>({id:"INV-2027-"+String(i+1).padStart(4,"0"),student:p.name,className:p.grade,category:"Tuition",term:"First term",session:"2026 / 2027",dueDate:"2027-01-31",total:125000,paid:i%5===0?125000:i%5===1?50000:i%5===2?25000:0,status:i%5===0?"Paid":i%5===1||i%5===2?"Part-paid":"Unpaid"}));
+    setFinanceInvoices(invoices);
+    setFinancePayments(invoices.filter(x=>x.paid>0).map((x,i)=>({receipt:"RCT-2027-"+String(i+1).padStart(4,"0"),invoice:x.id,student:x.student,amount:x.paid,channel:["Bank transfer","POS","Cash"][i%3],reference:"SAMPLE-PAY-"+String(i+1).padStart(5,"0"),date:attendanceDates[i%attendanceDates.length],reversed:false})));
+    setHomeworkRecords(SAMPLE_CLASSES.map((className,i)=>({id:2700+i,title:["Reading comprehension","Number operations practice","Our environment project","Creative arts activity"][i%4],className,subject:subjectList[i%subjectList.length],due:"2027-01-08",instructions:"Complete the class activity and bring your work to the next lesson. This is fictional sample content.",published:true,submissions:SAMPLE_STUDENTS.filter(p=>p.grade===className).slice(0,4).map((p,j)=>({pupil:p.name,text:"Completed the assigned practice.",submittedAt:"2027-01-01",score:String(7+(j*2)%4)+"/10",feedback:"Good effort. Review the worked examples.",status:"Marked" as const}))})));
+    setSchoolQuizzes(SAMPLE_CLASSES.map((className,i)=>({id:3700+i,title:subjectList[i%subjectList.length]+" · Class practice",className,subject:subjectList[i%subjectList.length],due:"2027-01-12",questions:[{prompt:"Which option best answers the lesson question?",options:["Option A","Option B","Option C"],answer:"Option B",explain:"Review the lesson notes for the correct explanation."}],published:true})));
+    setQuizAttempts(SAMPLE_STUDENTS.map((p,i)=>({quizId:3700+(SAMPLE_CLASSES.indexOf(p.grade)),quizTitle:subjectList[i%subjectList.length]+" · Class practice",pupil:p.name,className:p.grade,score:6+(i%5),total:10,submittedAt:"2027-01-01"})));
+    setSchoolReports(SAMPLE_STUDENTS.map((p,i)=>({id:4700+i,student:p.name,className:p.grade,term:"First term",session:"2026 / 2027",subjects:subjectList.map((name,j)=>({name,score:55+((i*7+j*9)%41),outOf:100})),teacherComment:"Shows steady effort and is encouraged to participate actively.",headComment:"Continue practising regularly and maintain good learning habits.",attendance:"Present: "+(18-(i%4))+" / School days: 20",status:"Published" as const,updatedAt:"2027-01-01"})));
+    setFamilyMessages(SAMPLE_STUDENTS.slice(0,12).map((p,i)=>({id:5700+i,className:p.grade,student:p.name,sender:i%2?"Class Teacher":"Parent / Guardian",senderRole:i%2?"Teacher":"Parent",body:"Sample term update: please review the learner's weekly progress and upcoming class activities.",createdAt:"1 Jan 2027, 9:00 AM"})));
+    setWelfareRecords(SAMPLE_STUDENTS.slice(0,15).map((p,i)=>({id:6700+i,student:p.name,className:p.grade,kind:i%4===0?"Positive":"Concern",summary:i%4===0?"Recognised for helpful classroom participation.":"Teacher check-in scheduled to support class participation.",action:"Class teacher follow-up; share appropriate update with guardian.",status:i%3===0?"Resolved":"Follow-up",date:"2027-01-01",author:teachers[i%teachers.length]?.name||"School Management"})));
+    setTeacherLessons(SAMPLE_CLASSES.slice(0,12).map((className,i)=>({id:7700+i,title:subjectList[i%subjectList.length]+" lesson plan",className,subject:subjectList[i%subjectList.length],date:"2027-01-04",start:"08:00",duration:"40",objective:"Learners explain the main concept and complete guided practice.",activity:"Starter discussion, teacher demonstration and short individual exercise.",status:"Published" as const})));
+    setSchoolAnnouncements([{id:8801,title:"Welcome to the 2026 / 2027 first term",category:"General",body:"Welcome back. Please check your timetable, class notices and school communication channels. This is a fictional sample announcement.",audience:"Everyone",className:"",author:"School Management",createdAt:"2027-01-01",expires:"",pinned:true,status:"Published"}]);
+    setCalendarEvents([{title:"First term resumes",type:"Term date",date:"2027-01-05",endDate:"2027-01-05",startTime:"08:00",endTime:"15:00",venue:"School campus",audience:"Everyone",details:"Sample academic calendar entry.",status:"Published"},{title:"Continuous assessment week",type:"Assessment",date:"2027-01-18",endDate:"2027-01-22",startTime:"08:00",endTime:"14:00",venue:"Classrooms",audience:"Students & parents",details:"Sample assessment schedule.",status:"Published"}]);
+    setTimetableLessons(SAMPLE_CLASSES.flatMap((className,i)=>[{id:"SMP-TT-"+i+"A",day:"Monday",start:"08:00",end:"08:40",subject:subjectList[i%subjectList.length],className,teacher:teachers[i%teachers.length]?.name||"Class Teacher",room:"Room "+String(i+1).padStart(2,"0"),status:"Published"},{id:"SMP-TT-"+i+"B",day:"Tuesday",start:"08:45",end:"09:25",subject:subjectList[(i+1)%subjectList.length],className,teacher:teachers[(i+1)%teachers.length]?.name||"Class Teacher",room:"Room "+String(i+1).padStart(2,"0"),status:"Published"}]));
+    setLibraryLoans(SAMPLE_STUDENTS.slice(0,20).map((p,i)=>({id:"SMP-LOAN-"+String(i+1).padStart(3,"0"),student:p.name,className:p.grade,bookId:"LIB-00"+(i%3+1),bookTitle:["The Clever Tortoise","Basic Mathematics for Primary Schools","The World of Science"][i%3],borrowedOn:"2026-12-15",dueOn:"2027-01-08",returnedOn:"",status:i%4===0?"Returned":"Borrowed"})));
+    setStockMovements([{id:"SMP-STK-001",itemId:"STK-001",kind:"Received",quantity:100,recipient:"School store",note:"Opening sample stock",date:"2027-01-01"},{id:"SMP-STK-002",itemId:"STK-002",kind:"Issued",quantity:12,recipient:"Primary classrooms",note:"Term stationery issue",date:"2027-01-01"}]);
+    setLeaveRequests(SAMPLE_STAFF.slice(0,5).map((x,i)=>({staff:x.name,type:i%2?"Sick leave":"Annual leave",start:"2027-01-12",end:"2027-01-13",reason:"Sample HR planning record.",status:i===0?"Pending":"Approved"})));
+    setCertificateRecords(SAMPLE_STUDENTS.slice(0,10).map((p,i)=>({number:"GFA-CERT-2027-"+String(i+1).padStart(4,"0"),student:p.name,type:"Certificate of participation",date:"2027-01-01",session:"2026 / 2027",signatory:"Head Teacher",note:"Sample school activity recognition.",status:i%3===0?"Approved":"Issued"})));
+    setStudentDocuments(SAMPLE_STUDENTS.slice(0,20).map((p,i)=>({id:"GFA-DOC-2027-"+String(i+1).padStart(4,"0"),student:p.name,className:p.grade,type:i%2?"Student information sheet":"Enrolment confirmation",date:"2027-01-01",session:"2026 / 2027",note:"Fictional sample student document.",status:"Issued" as const})));
+    try{localStorage.setItem(seedKey,"done");}catch{/* Local preview persistence may be unavailable. */}
+  },[]);
+
   const copy = roleCopy[role];
   const profileStudent = role === "Teacher" ? teacherProfileStudent : child;
-  const teacherProfileNames = teacherClass.startsWith("Primary 4") ? ["Amara Okafor","Tomi Adeyemi","Zara Bello","Daniel Musa","Ife Nwosu"] : ["Mariam Yusuf","David Eze","Kemi Adebayo"];
+  const teacherProfileNames = directoryRecords.filter(x=>x.grade===teacherClass&&x.status==="Active").map(x=>x.name);
   const initials = child.split(" ").map(s => s[0]).join("");
   const learningQuestions=(learningQuestionSets[learningLevel]||learningQuestionSets["Primary 4"]).filter(q=>learningSubject==="All subjects"||q.subject===learningSubject);
   const activeLearningQuestion=learningQuestions[learningIndex]||learningQuestions[0];
