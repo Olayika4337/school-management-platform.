@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Activity, Bell, BookOpen, Bus, CalendarDays, CheckCircle2, ChevronDown, ChevronRight, ClipboardList, GraduationCap, LayoutDashboard, Menu, MessageCircle, Search, Settings, ShieldCheck, Sparkles, Wallet, X, Users, TrendingUp, Clock3, FileText, Library, Boxes, UserRound, CircleHelp } from "lucide-react";
 
 type Role = "Parent" | "Pupil" | "Teacher" | "Driver" | "Accountant" | "Management" | "School Owner" | "Platform Admin";
@@ -70,6 +70,9 @@ function App() {
   const [routeName,setRouteName]=useState("");
   const [routePickup,setRoutePickup]=useState("");
   const [routeWindow,setRouteWindow]=useState("6:30–7:30 AM");
+  useEffect(()=>{try{localStorage.setItem("schoolspace-fleet-preview",JSON.stringify(fleetVehicles));}catch{ /* Browser storage may be unavailable. */ }},[fleetVehicles]);
+  useEffect(()=>{try{localStorage.setItem("schoolspace-routes-preview",JSON.stringify(transportRoutes));}catch{ /* Browser storage may be unavailable. */ }},[transportRoutes]);
+
   const [challengeAnswer, setChallengeAnswer] = useState("");
   const [gameAnswer, setGameAnswer] = useState("");
   const [studentPhoto, setStudentPhoto] = useState("");
