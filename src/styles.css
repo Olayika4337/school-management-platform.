@@ -169,3 +169,25 @@
 @media(max-width:600px){.learning-arcade-hero{padding:17px}.learning-arcade-hero h3{font-size:19px}.arcade-mascot{font-size:36px;padding:9px}.arcade-controls{grid-template-columns:1fr}.arcade-answer-grid{grid-template-columns:1fr}.arcade-game-shelf>div{grid-template-columns:1fr}.arcade-stats article{padding:10px}.arcade-stats b{font-size:13px}.arcade-challenge{padding:15px}.arcade-actions{align-items:stretch}.arcade-actions .primary-btn{flex:1}}
 
 .arcade-game-shelf button{display:grid;gap:5px;padding:12px;text-align:left;background:#fff;border:1px solid #e8eee9;border-radius:11px;font-size:23px;cursor:pointer;color:inherit}.arcade-game-shelf button:hover{border-color:#8eb9a0;background:#f5fbf6}.arcade-game-shelf button b{font-size:12px;color:#334b3d}.arcade-game-shelf button small{font-size:10px;line-height:1.5;color:#748278}.arcade-game-shelf button em{font-size:10px;font-style:normal;font-weight:800;color:#287e72;margin-top:3px}
+
+
+.report-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.report-print-view{background:#fff;color:#18231f;border:1px solid #dfe5df;border-radius:12px;padding:28px;margin-top:20px}
+.report-print-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.report-school-heading{text-align:center;border-bottom:2px solid #287e72;padding-bottom:14px;margin-bottom:18px}
+.report-school-heading h1{font:800 26px Manrope,sans-serif;margin:0;color:#287e72}
+.report-school-heading p{font-weight:800;letter-spacing:2px;margin:5px 0}
+.report-student-meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.report-comments{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:24px}
+.report-comments p{border-top:1px solid #cbd5ce;padding-top:10px;min-height:70px}
+.report-print-view footer{font-size:11px;color:#64736a;border-top:1px solid #dfe5df;padding-top:10px;margin-top:24px}
+@media print{
+  @page{size:A4;margin:16mm}
+  body *{visibility:hidden!important}
+  .report-print-view,.report-print-view *{visibility:visible!important}
+  .report-print-view{position:absolute!important;left:0!important;top:0!important;width:100%!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important}
+  .report-print-toolbar{display:none!important}
+  .report-print-view .teacher-table{width:100%;border-collapse:collapse}
+  .report-print-view .teacher-table th,.report-print-view .teacher-table td{border:1px solid #9aa69e;padding:8px;text-align:left}
+}
+@media(max-width:640px){.report-student-meta,.report-comments{grid-template-columns:1fr}}
