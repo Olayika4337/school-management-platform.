@@ -403,7 +403,7 @@ function App() {
   const saveAttendance=()=>{const rows=attendanceRoster.map(student=>({id:attendanceClass+"-"+attendanceDate+"-"+student,className:attendanceClass,date:attendanceDate,student,status:attendanceDraft[student]||"Present",markedBy:role}));setAttendanceEntries(old=>[...old.filter(x=>!(x.className===attendanceClass&&x.date===attendanceDate)),...rows]);setAttendanceFeedback("Attendance saved in this browser preview. Parent alerts have not been sent.");};
   useEffect(()=>{try{localStorage.setItem("schoolspace-attendance-preview",JSON.stringify(attendanceEntries))}catch{/* Preview storage unavailable. */}},[attendanceEntries]);
   useEffect(()=>{
-    const seedKey="schoolspace-complete-sample-seed-v1";
+    const seedKey="schoolspace-complete-school-data-v2";
     try{if(localStorage.getItem(seedKey)==="done")return;}catch{return;}
     const today=new Date().toISOString().slice(0,10);
     const teachers=SAMPLE_STAFF.filter(x=>/Teacher|Head Teacher|Coordinator|Officer|Counsellor|Assistant/.test(x.title));
@@ -411,11 +411,13 @@ function App() {
     const attendanceDates=["2026-12-15","2026-12-16","2026-12-17","2026-12-18","2027-01-01"];
     setDirectoryRecords(SAMPLE_STUDENTS);
     setStaffRecords(SAMPLE_STAFF);
+    setFleetVehicles([{id:"BUS-001",plate:"Kano ABC 214 XY",model:"Toyota Coaster",capacity:30,driver:SAMPLE_STAFF[27].name,route:"Gwarzo Road",status:"Active"},{id:"BUS-002",plate:"Kano KMC 508 AB",model:"Toyota Hiace",capacity:18,driver:SAMPLE_STAFF[28].name,route:"Zaria Road",status:"Active"}]);
+    setTransportRoutes([{name:"Gwarzo Road",pickup:"Gwarzo Road junction",destination:"Greenfield Academy",window:"6:30–7:30 AM"},{name:"Zaria Road",pickup:"Zaria Road roundabout",destination:"Greenfield Academy",window:"6:30–7:30 AM"}]);
     setAdmissionList(Array.from({length:12},(_,i)=>({name:"Applicant "+(i+1)+" · Sample",grade:SAMPLE_LEVELS[i%SAMPLE_LEVELS.length],guardian:"Sample Guardian "+(i+1),phone:"+234 800 000 "+String(i+1).padStart(4,"0"),session:"2026 / 2027",status:["Under review","Documents pending","Accepted"][i%3],ref:"ADM-2027-"+String(i+1).padStart(4,"0"),notes:"Fictional onboarding record"})));
     setGuardianInvites(SAMPLE_STUDENTS.map((p,i)=>({student:p.name,guardian:"Sample Guardian "+String(i+1).padStart(3,"0"),contact:"guardian"+String(i+1).padStart(3,"0")+"@example.test",relationship:i%4===0?"Guardian":"Parent",status:"Awaiting school verification"})));
     setTransferRequests(SAMPLE_STUDENTS.slice(0,8).map((p,i)=>({student:p.name,from:p.grade.split(" · ")[0],to:SAMPLE_LEVELS[(SAMPLE_LEVELS.indexOf(p.grade.split(" · ")[0])+1)%SAMPLE_LEVELS.length],reason:"Sample class progression review",status:i%3===0?"Pending":"Approved"})));
     setStudyPlans(SAMPLE_STUDENTS.slice(0,30).map((p,i)=>({id:"SMP-STUDY-"+String(i+1).padStart(3,"0"),title:"Daily learning practice",subject:subjectList[i%subjectList.length],date:"2027-01-02",time:"16:00",duration:30,place:i%2?"At home":"At school",notes:"Revise today's lesson and complete five practice questions.",done:i%4===0})));
-    setStaffAssignments(teachers.map((t,i)=>({teacher:t.name,className:SAMPLE_CLASSES[i%SAMPLE_CLASSES.length],subject:subjectList[i%subjectList.length],session:"2026 / 2027",status:"Active"})));
+    setStaffAssignments(SAMPLE_CLASSES.map((className,i)=>({teacher:teachers[i%teachers.length]?.name||SAMPLE_STAFF[i%SAMPLE_STAFF.length].name,className,subject:subjectList[i%subjectList.length],session:"2026 / 2027",status:"Active"})));
     setAttendanceEntries(attendanceDates.flatMap((date,di)=>SAMPLE_STUDENTS.map((p,i)=>({id:p.number+"-"+date,className:p.grade,date,student:p.name,status:((i+di)%19===0?"Late":(i+di)%31===0?"Absent":"Present") as "Present"|"Absent"|"Late",markedBy:SAMPLE_STAFF[(i%teachers.length)].name}))));
     const invoices=SAMPLE_STUDENTS.map((p,i)=>({id:"INV-2027-"+String(i+1).padStart(4,"0"),student:p.name,className:p.grade,category:"Tuition",term:"First term",session:"2026 / 2027",dueDate:"2027-01-31",total:125000,paid:i%5===0?125000:i%5===1?50000:i%5===2?25000:0,status:i%5===0?"Paid":i%5===1||i%5===2?"Part-paid":"Unpaid"}));
     setFinanceInvoices(invoices);
