@@ -191,3 +191,30 @@
   .report-print-view .teacher-table th,.report-print-view .teacher-table td{border:1px solid #9aa69e;padding:8px;text-align:left}
 }
 @media(max-width:640px){.report-student-meta,.report-comments{grid-template-columns:1fr}}
+
+
+/* Certificate preview and A4 print layout */
+.certificate-preview-card{background:var(--surface,#fff);border:1px solid var(--border,#e5e7eb);border-radius:16px;padding:20px;margin-top:20px}
+.certificate-print-area{padding:18px;background:#f3f5f8;border-radius:12px}
+.certificate-frame{background:#fff;color:#182235;border:8px double #b58a3c;outline:1px solid #b58a3c;outline-offset:-17px;min-height:570px;padding:54px 42px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.certificate-school{font-size:13px;font-weight:800;letter-spacing:3px;color:#6b572e}
+.certificate-kicker{font-size:11px;letter-spacing:4px;margin-top:38px;color:#8a6b2f}
+.certificate-frame h1{font-family:Georgia,serif;font-size:32px;line-height:1.2;margin:18px 0;color:#24324a}
+.certificate-presented{font-family:Georgia,serif;font-size:16px;margin:8px 0}
+.certificate-student{font-family:Georgia,serif;font-size:30px;font-weight:700;border-bottom:1px solid #b58a3c;padding:8px 24px 12px;min-width:65%;color:#8a6b2f}
+.certificate-note{font-size:14px;max-width:520px;margin:24px auto 8px}
+.certificate-session{font-size:13px;color:#536078}
+.certificate-signatures{display:flex;justify-content:space-between;gap:60px;width:85%;margin:55px auto 24px}
+.certificate-signatures div{display:flex;flex-direction:column;gap:6px;border-top:1px solid #687386;padding-top:9px;min-width:150px}
+.certificate-signatures span{font-size:11px;color:#687386}
+.certificate-reference{font-size:9px;letter-spacing:1px;color:#7b8492;margin-top:10px}
+.certificate-select-label{display:flex;align-items:center;gap:12px;margin-top:14px;font-weight:600}
+.certificate-select-label select{max-width:520px}
+@media print{
+  @page{size:A4 landscape;margin:10mm}
+  body *{visibility:hidden!important}
+  .certificate-print-area,.certificate-print-area *{visibility:visible!important}
+  .certificate-print-area{position:absolute!important;inset:0!important;width:100%!important;padding:0!important;background:#fff!important}
+  .certificate-frame{min-height:175mm;height:175mm;box-sizing:border-box;break-inside:avoid}
+  .certificate-preview-card{border:0!important;padding:0!important;margin:0!important}
+}
