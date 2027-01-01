@@ -38,7 +38,7 @@ const learningQuestionSets: Record<string,LearningQuestion[]> = {
 {subject:"Nature",game:"Little Nature Scout",prompt:"Which part of a plant takes in water from the soil?",options:["Roots","Flower","Fruit"],answer:"Roots",explain:"Roots take in water and help hold a plant in the soil."}],
 "Nursery 3":[
 {subject:"Numbers",game:"Number Garden",prompt:"What is 8 − 3?",options:["4","5","6"],answer:"5",explain:"Take away three from eight. Five remain."},
-{subject:"English",game:"Sentence Builder",prompt:"Choose the correctly written sentence.",options:["I like school.","i like school","I like school"],answer:"I like school.",explain:"A sentence starts with a capital letter and ends with a full stop."},
+{subject:"English",game:"Sentence Builder",prompt:"Choose the correctly written sentence.",options:["I like school.","i like school","I like school!"],answer:"I like school.",explain:"A sentence starts with a capital letter and ends with a full stop."},
 {subject:"Science",game:"Little Nature Scout",prompt:"Which sense organ helps us to hear?",options:["Eyes","Ears","Nose"],answer:"Ears",explain:"We use our ears to hear sounds."}],
 "Primary 1":[
 {subject:"Mathematics",game:"Number Quest",prompt:"What is 7 + 5?",options:["11","12","13"],answer:"12",explain:"Seven plus five equals twelve."},
@@ -124,7 +124,6 @@ function App() {
   useEffect(()=>{try{localStorage.setItem("schoolspace-routes-preview",JSON.stringify(transportRoutes));}catch{ /* Browser storage may be unavailable. */ }},[transportRoutes]);
 
   const [challengeAnswer, setChallengeAnswer] = useState("");
-  const [gameAnswer, setGameAnswer] = useState("");
   const [learningLevel,setLearningLevel]=useState("Primary 4");
   const [learningSubject,setLearningSubject]=useState("All subjects");
   const [learningIndex,setLearningIndex]=useState(0);
