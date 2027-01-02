@@ -184,7 +184,7 @@ create table public.finance_audit_events (
   metadata jsonb not null default '{}'::jsonb,
   created_at timestamptz not null default now(),
   foreign key (actor_profile_id, school_id)
-    references public.profiles(id, school_id) on delete set null
+    references public.profiles(id, school_id) on delete restrict
 );
 
 create index finance_audit_school_time_idx
