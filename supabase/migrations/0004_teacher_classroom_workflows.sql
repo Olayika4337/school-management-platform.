@@ -88,10 +88,17 @@ for select to authenticated using (
   app.is_school_staff(school_id)
   or app.teacher_assigned_to_class(school_id,class_id)
   or (status = 'published' and exists (
-    select 1 from public.school_memberships m
+    select 1
+    from public.school_memberships m
+    join public.students st
+      on st.school_id = m.school_id
+     and st.student_user_id = m.user_id
     where m.school_id = class_work_items.school_id
-      and m.user_id = auth.uid() and m.status = 'active'
+      and m.user_id = auth.uid()
+      and m.status = 'active'
       and m.role = 'student'
+      and st.status = 'active'
+      and st.class_id = class_work_items.class_id
   ))
   or exists (
     select 1 from public.guardian_links g
@@ -147,10 +154,17 @@ for select to authenticated using (
   app.is_school_staff(school_id)
   or app.teacher_assigned_to_class(school_id,class_id)
   or (status = 'published' and exists (
-    select 1 from public.school_memberships m
+    select 1
+    from public.school_memberships m
+    join public.students st
+      on st.school_id = m.school_id
+     and st.student_user_id = m.user_id
     where m.school_id = class_notices.school_id
-      and m.user_id = auth.uid() and m.status = 'active'
+      and m.user_id = auth.uid()
+      and m.status = 'active'
       and m.role = 'student'
+      and st.status = 'active'
+      and st.class_id = class_notices.class_id
   ))
   or exists (
     select 1 from public.guardian_links g
