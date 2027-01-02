@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { supabase } from "./lib/supabase";
 import { Activity, Bell, BookOpen, Bus, CalendarDays, CheckCircle2, ChevronDown, ChevronRight, ClipboardList, GraduationCap, LayoutDashboard, Menu, MessageCircle, Search, Settings, ShieldCheck, Sparkles, Wallet, X, Users, TrendingUp, Clock3, FileText, Library, Boxes, UserRound, CircleHelp } from "lucide-react";
 
 type Role = "Parent" | "Pupil" | "Teacher" | "Driver" | "Accountant" | "Management" | "School Owner" | "Platform Admin";
@@ -77,6 +78,45 @@ const SAMPLE_STAFF_ROLES=["Head Teacher","Mathematics Teacher","English Teacher"
 const SAMPLE_STAFF=SAMPLE_STAFF_NAMES.map((name,i)=>({name,number:"GFA-STF-"+String(i+1).padStart(3,"0"),title:SAMPLE_STAFF_ROLES[i],contact:"staff"+String(i+1).padStart(2,"0")+"@greenfield.example.test",status:"Active"}));
 function App() {
   const [role, setRole] = useState<Role>("Parent");
+  const [authReady,setAuthReady]=useState(!supabase);
+  const [authUser,setAuthUser]=useState<any>(null);
+  const [authProfile,setAuthProfile]=useState<any>(null);
+  const [authEmail,setAuthEmail]=useState("");
+  const [authPassword,setAuthPassword]=useState("");
+  const [authBusy,setAuthBusy]=useState(false);
+  const [authError,setAuthError]=useState("");
+  const [authNotice,setAuthNotice]=useState("");
+  useEffect(()=>{
+    if(!supabase)return;
+    let mounted=true;
+    const loadAccount=async(user:any)=>{
+      if(!user){if(mounted){setAuthUser(null);setAuthProfile(null);setAuthReady(true);}return;}
+      const {data:verified}=await supabase.auth.getUser();
+      if(!mounted)return;
+      if(!verified.user){setAuthUser(null);setAuthProfile(null);setAuthReady(true);return;}
+      const {data:profile,error}=await supabase.from("profiles").select("full_name,role,account_status,school_id").eq("id",verified.user.id).maybeSingle();
+      if(!mounted)return;
+      setAuthUser(verified.user);setAuthProfile(error?null:profile);
+      if(profile?.role)setRole(profile.role as Role);
+      setAuthReady(true);
+    };
+    supabase.auth.getSession().then(({data})=>loadAccount(data.session?.user??null));
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{queueMicrotask(()=>{void loadAccount(session?.user??null);});});
+    return ()=>{mounted=false;subscription.unsubscribe();};
+  },[]);
+  const handleSignIn=async(e:React.FormEvent)=>{
+    e.preventDefault();if(!supabase)return;
+    setAuthBusy(true);setAuthError("");setAuthNotice("");
+    const {error}=await supabase.auth.signInWithPassword({email:authEmail.trim(),password:authPassword});
+    if(error)setAuthError(error.message);
+    setAuthBusy(false);
+  };
+  const handleSignOut=async()=>{
+    if(!supabase)return;
+    setAuthBusy(true);const {error}=await supabase.auth.signOut();
+    if(error)setAuthError(error.message);
+    setAuthBusy(false);
+  };
   const [active, setActive] = useState("Overview");
   const [child, setChild] = useState("Amara Okafor");
   const [childMenu, setChildMenu] = useState(false);
@@ -490,6 +530,24 @@ function App() {
   const makeItems = (labels: string[]) => labels.map(label => ({label,icon:iconFor[label] || FileText}));
   const roleNav = role === "Driver" ? makeItems(["Overview","Bus Tracking","Messages","School calendar"]) : role === "Pupil" ? makeItems(["Overview","Student profile","Attendance","Homework","Lesson Planner","Learning games","Achievements","Results","Timetable","Exams & tests","Class notices","Clubs & activities","Messages","School calendar"]) : role === "Parent" ? makeItems(["Overview","Student profile","Attendance","Homework","Results","Timetable","Exams & tests","Class notices","Messages","Fees & payments","Bus Tracking","School calendar","School profile"]) : role === "Teacher" ? makeItems(["Overview","My classes","My students","Student profile","Class attendance","Class timetable","Assignments","Class tests","Quiz Creator","Lesson Plans","Quiz results","Class notices","Notices","Results","Report cards","Messages","Behaviour & welfare"]) : role === "Accountant" ? makeItems(["Overview","Accountant","Fees & payments","Finance","Reports"]) : role === "Management" ? makeItems(["Overview","Admissions","Guardian verification","Class transfers","Academic setup","Student profiles","Student Documents","Students & families","Attendance","Academic analytics","Timetable","Exams & assessments","Report cards","Staff & classes","Staff & HR","Finance","Fees & payments","Bus Tracking","Transport management","Library","Inventory","Behaviour & welfare","School calendar","Notices","Certificates","Reports","Audit trail","Profile access","School profile","Settings"]) : role === "School Owner" ? makeItems(["Overview","Admissions","Academic setup","Student profiles","Students & families","Attendance","Academic analytics","Timetable","Exams & assessments","Staff & classes","Staff & HR","Finance","Fees & payments","Bus Tracking","Transport management","Library","Inventory","Behaviour & welfare","School calendar","Notices","Certificates","Reports","Audit trail","Profile access","School profile","Settings"]) : makeItems(["Overview","Company dashboard","Schools","Subscriptions","Platform users","Reports","System audit","Settings"]);
   const parentNotices=schoolAnnouncements.filter(x=>x.status==="Published"&&(!x.expires||x.expires>=new Date().toISOString().slice(0,10))&&(x.audience==="Everyone"||x.audience==="Students & parents"||x.audience==="Parents only"||(x.audience==="Specific class"&&x.className===(child==="Amara Okafor"?"Primary 4 · Blue":"Primary 2 · Gold")))).sort((a,b)=>Number(b.pinned)-Number(a.pinned)||b.createdAt.localeCompare(a.createdAt));
+  if(supabase&&(!authReady||!authUser||!authProfile||authProfile.account_status!=="active"||!authProfile.school_id)){
+    return <div style={{minHeight:"100vh",display:"grid",placeItems:"center",padding:24,background:"#f5f7fb"}}>
+      <section style={{width:"min(100%,440px)",background:"#fff",padding:32,borderRadius:20,boxShadow:"0 12px 40px rgba(20,35,70,.09)"}}>
+        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:24}}><div className="brand-mark"><GraduationCap size={23}/></div><strong style={{fontSize:22}}>school<span style={{color:"#e8a83e"}}>space</span></strong></div>
+        <h1 style={{fontSize:27,margin:"0 0 8px"}}>{!authReady?"Checking your account":!authUser?"Welcome back":"Account access"}</h1>
+        <p style={{color:"#667085",lineHeight:1.6,marginTop:0}}>{!authReady?"Please wait while we securely check your sign-in.":!authUser?"Sign in with the email and password provided for your school account.":!authProfile?"Your account exists, but a school profile has not been assigned yet. Please contact school management.":authProfile.account_status!=="active"?"Your account is awaiting approval or is currently inactive. Please contact school management.":"Your account has not yet been assigned to a school. Please contact school management."}</p>
+        {!authUser&&authReady&&<form onSubmit={handleSignIn} style={{display:"grid",gap:14,marginTop:22}}>
+          <label style={{display:"grid",gap:7,fontWeight:600}}>Email address<input type="email" autoComplete="username" required value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="you@school.com" style={{padding:13,border:"1px solid #d7dce5",borderRadius:10,fontSize:16}}/></label>
+          <label style={{display:"grid",gap:7,fontWeight:600}}>Password<input type="password" autoComplete="current-password" required value={authPassword} onChange={e=>setAuthPassword(e.target.value)} placeholder="Enter your password" style={{padding:13,border:"1px solid #d7dce5",borderRadius:10,fontSize:16}}/></label>
+          {authError&&<p role="alert" style={{color:"#b42318",margin:0}}>{authError}</p>}
+          <button type="submit" disabled={authBusy} className="primary-btn" style={{padding:14,border:0,borderRadius:10,cursor:"pointer"}}>{authBusy?"Signing in…":"Sign in securely"}</button>
+          <small style={{color:"#667085",lineHeight:1.5}}>School accounts are created and approved by authorised management. You cannot choose or change your account role from this screen.</small>
+        </form>}
+        {authUser&&<div style={{display:"grid",gap:12,marginTop:20}}>{authError&&<p role="alert" style={{color:"#b42318"}}>{authError}</p>}<button onClick={handleSignOut} disabled={authBusy} className="primary-btn" style={{padding:13,border:0,borderRadius:10}}>{authBusy?"Please wait…":"Sign out"}</button></div>}
+        {!supabase&&<p>Supabase connection is not configured yet.</p>}
+      </section>
+    </div>;
+  }
   return <div className="app-shell">
     <aside className={mobileNav ? "sidebar open" : "sidebar"}>
       <div className="brand"><div className="brand-mark"><GraduationCap size={23}/></div><span>school<span className="brand-sun">space</span></span><button className="icon-btn close-nav" onClick={() => setMobileNav(false)} aria-label="Close menu"><X/></button></div>
@@ -503,7 +561,7 @@ function App() {
       <header className="topbar"><button className="icon-btn menu-btn" onClick={()=>setMobileNav(true)} aria-label="Open menu"><Menu/></button><div className="breadcrumb">Greenfield Academy <ChevronRight size={14}/> <b>{active}</b></div><div className="top-actions"><label className="search-box"><Search size={16}/><input placeholder="Search anything..." value={query} onChange={e=>setQuery(e.target.value)}/><kbd>⌘ K</kbd></label><button className="icon-btn notification-btn" onClick={()=>setNoticeOpen(!noticeOpen)} aria-label="Notifications"><Bell size={19}/><i/></button><div className="avatar">CO</div></div></header>
       {noticeOpen && <div className="notice-pop"><b>You're all caught up!</b><p>New school updates will appear here.</p></div>}
       <div className="content">
-        <div className="welcome-row"><div><div className="eyebrow"><span className="eyebrow-dot"/> TUESDAY, 14 OCTOBER 2025</div><h1>{copy.title}</h1><p>{copy.subtitle}</p></div><div className="role-select"><span>Viewing as</span><select value={role} onChange={e=>{setRole(e.target.value as Role);setActive("Overview")}}>{(["Parent","Pupil","Teacher","Driver","Accountant","Management","School Owner","Platform Admin"] as Role[]).map(r=><option key={r}>{r}</option>)}</select></div></div>
+        <div className="welcome-row"><div><div className="eyebrow"><span className="eyebrow-dot"/> TUESDAY, 14 OCTOBER 2025</div><h1>{copy.title}</h1><p>{copy.subtitle}</p></div><div className="role-select">{supabase&&authUser?<><span>{authProfile?.full_name||authUser.email} · {role}</span><button className="secondary-btn" onClick={handleSignOut} disabled={authBusy}>Sign out</button></>:<><span>Viewing as · Demo preview</span><select value={role} onChange={e=>{setRole(e.target.value as Role);setActive("Overview")}}>{(["Parent","Pupil","Teacher","Driver","Accountant","Management","School Owner","Platform Admin"] as Role[]).map(r=><option key={r}>{r}</option>)}</select></>}</div></div>
         {role === "Parent" && <div className="child-switch-wrap"><button className="child-switch" onClick={()=>setChildMenu(!childMenu)}><div className="avatar child-avatar">{initials}</div><div><small>CHILD PROFILE</small><b>{child}</b><span>Primary 4 · Blue</span></div><ChevronDown size={17}/></button>{childMenu && <div className="child-menu">{["Amara Okafor","Daniel Okafor"].map(c=><button key={c} onClick={()=>{setChild(c);setChildMenu(false)}}>{c}{child===c&&<CheckCircle2 size={15}/>}</button>)}</div>}</div>}
         {active === "Overview" && <section className="hero-panel"><div className="hero-copy"><span className="hero-kicker"><Sparkles size={14}/> {role === "Pupil" ? "YOUR LEARNING JOURNEY" : "A LITTLE PROGRESS EVERY DAY"}</span><h2>{role === "Pupil" ? <>You're doing<br/><em>great things!</em></> : <>Learning grows<br/>when we <em>connect.</em></>}</h2><p>{role === "Pupil" ? "Your next challenge is waiting. Keep exploring, asking and discovering." : "Stay connected to the little moments that make a big difference."}</p><button className="primary-btn" onClick={()=>setActive(role==="Pupil"?"Homework":"Results")}>{role === "Pupil" ? "Explore learning" : "View latest report"} <ChevronRight size={16}/></button><div className="hero-doodle">↗</div></div><div className="hero-art"><div className="art-sun"/><div className="art-shape shape-one"/><div className="art-shape shape-two"/><div className="book-stack"><div className="book book-a"/><div className="book book-b"/><div className="book book-c"/></div><div className="art-student">✦</div><span className="art-caption">Curious minds<br/>grow here</span></div></section>}
         {role === "Pupil" && active === "Overview" && <section className="daily-challenge"><div className="challenge-heading"><div><span className="eyebrow"><span className="eyebrow-dot"/> TODAY'S LITTLE CHALLENGE</span><h2>Curiosity corner</h2><p>One quick question. Have a go, and learn something new.</p></div><div className="challenge-sparkle">✦</div></div><div className="challenge-question"><b>Which part of a plant takes in water from the soil?</b><div className="challenge-options">{["Roots","Leaves","Flowers"].map(option=><button key={option} className={challengeAnswer===option ? "challenge-option chosen" : "challenge-option"} onClick={()=>setChallengeAnswer(option)}>{option}</button>)}</div>{challengeAnswer && <p className={challengeAnswer==="Roots" ? "challenge-feedback correct" : "challenge-feedback"}>{challengeAnswer==="Roots" ? "That's right! Roots take in water and help hold the plant in the soil. Great thinking!" : "Good try! Think about the part that grows underground and drinks up water. You can try again."}</p>}</div></section>}
