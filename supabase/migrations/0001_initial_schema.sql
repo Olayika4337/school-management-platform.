@@ -102,6 +102,7 @@ create table public.students (
   last_name text not null,
   other_names text,
   date_of_birth date,
+  student_user_id uuid references public.profiles(user_id) on delete set null,
   class_id uuid,
   status public.record_status not null default 'active',
   admitted_on date,

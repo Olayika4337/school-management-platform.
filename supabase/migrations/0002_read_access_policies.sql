@@ -56,14 +56,20 @@ returns boolean
 language sql stable security definer
 set search_path = public, pg_temp
 set row_security = off
-as $
+as $$
   select exists (
-    select 1 from public.class_subject_assignments a
+    select 1
+    from public.class_subject_assignments a
+    join public.school_memberships m
+      on m.school_id = a.school_id
+     and m.user_id = a.teacher_user_id
+     and m.role = 'teacher'
+     and m.status = 'active'
     where a.school_id = _school_id
       and a.class_id = _class_id
       and a.teacher_user_id = auth.uid()
   );
-$;
+$$;
 revoke all on function app.is_assigned_teacher(uuid, uuid) from public;
 grant execute on function app.is_assigned_teacher(uuid, uuid) to authenticated;
 
