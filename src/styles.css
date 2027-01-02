@@ -238,3 +238,28 @@
   .student-document-print-area{position:absolute!important;inset:0!important;padding:0!important;background:#fff!important}
   .student-document-paper{box-shadow:none!important;max-width:none!important;min-height:250mm!important;padding:18mm!important}
 }
+
+
+/* Secure school account management */
+.account-management-workspace{display:flex;flex-direction:column;gap:20px}
+.account-management-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(360px,1.2fr);gap:18px;align-items:start}
+.account-invite-card{background:var(--card,#fff);border:1px solid var(--border,#e6eaf0);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.account-invite-card h3{margin:0;font-size:17px;color:var(--text,#1d2939)}
+.account-invite-card label{display:flex;flex-direction:column;gap:7px;font-size:13px;font-weight:650;color:var(--text,#344054)}
+.account-invite-card input,.account-invite-card select{width:100%;min-height:42px;border:1px solid var(--border,#d0d5dd);border-radius:9px;padding:9px 11px;background:var(--surface,#fff);color:inherit;font:inherit;box-sizing:border-box}
+.account-invite-card .primary-btn{align-self:flex-start}
+.account-list-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.account-invitation-items{display:flex;flex-direction:column}
+.account-invitation-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--border,#eaecf0)}
+.account-invitation-row:last-child{border-bottom:0}
+.account-invitation-row>div:first-child{display:flex;flex-direction:column;gap:4px;min-width:0}
+.account-invitation-row b{font-size:14px}
+.account-invitation-row span,.account-invitation-row small{font-size:12px;color:var(--muted,#667085);overflow-wrap:anywhere}
+.account-invitation-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.invitation-status{font-size:11px!important;text-transform:capitalize;padding:5px 8px;border-radius:20px;background:#fff4db;color:#895b12!important;font-weight:700}
+.invitation-active{background:#e7f6ec;color:#217346!important}
+.secondary-btn{border:1px solid var(--border,#d0d5dd);border-radius:8px;background:transparent;padding:7px 10px;color:inherit;font:inherit;font-size:12px;font-weight:650;cursor:pointer}
+.text-action-btn{border:0;background:transparent;color:#b54708;font:inherit;font-size:12px;font-weight:650;cursor:pointer;padding:7px}
+.account-feedback{margin:0;padding:12px 14px;border-radius:10px;background:var(--surface,#f2f4f7);font-size:13px;color:var(--text,#344054)}
+.account-invite-card button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:760px){.account-management-grid{grid-template-columns:1fr}.account-invitation-row{align-items:flex-start;flex-direction:column}.account-invitation-actions{justify-content:flex-start}}
