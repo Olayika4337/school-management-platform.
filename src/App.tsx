@@ -87,21 +87,22 @@ function App() {
   const [authError,setAuthError]=useState("");
   const [authNotice,setAuthNotice]=useState("");
   useEffect(()=>{
-    if(!supabase)return;
+    const client=supabase;
+    if(!client)return;
     let mounted=true;
     const loadAccount=async(user:any)=>{
       if(!user){if(mounted){setAuthUser(null);setAuthProfile(null);setAuthReady(true);}return;}
-      const {data:verified}=await supabase.auth.getUser();
+      const {data:verified}=await client.auth.getUser();
       if(!mounted)return;
       if(!verified.user){setAuthUser(null);setAuthProfile(null);setAuthReady(true);return;}
-      const {data:profile,error}=await supabase.from("profiles").select("full_name,role,account_status,school_id").eq("id",verified.user.id).maybeSingle();
+      const {data:profile,error}=await client.from("profiles").select("full_name,role,account_status,school_id").eq("id",verified.user.id).maybeSingle();
       if(!mounted)return;
       setAuthUser(verified.user);setAuthProfile(error?null:profile);
       if(profile?.role)setRole(profile.role as Role);
       setAuthReady(true);
     };
-    supabase.auth.getSession().then(({data})=>loadAccount(data.session?.user??null));
-    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{queueMicrotask(()=>{void loadAccount(session?.user??null);});});
+    client.auth.getSession().then(({data})=>loadAccount(data.session?.user??null));
+    const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{queueMicrotask(()=>{void loadAccount(session?.user??null);});});
     return ()=>{mounted=false;subscription.unsubscribe();};
   },[]);
   const handleSignIn=async(e:React.FormEvent)=>{
@@ -112,8 +113,8 @@ function App() {
     setAuthBusy(false);
   };
   const handleSignOut=async()=>{
-    if(!supabase)return;
-    setAuthBusy(true);const {error}=await supabase.auth.signOut();
+    const client=supabase;if(!client)return;
+    setAuthBusy(true);const {error}=await client.auth.signOut();
     if(error)setAuthError(error.message);
     setAuthBusy(false);
   };
